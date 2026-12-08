@@ -4,7 +4,8 @@ const SITE = 'https://viknocenter.ua/';
 
 export const getCurrentRate = async (): Promise<string> => {
   try {
-    const request = (await axios.get(SITE).then(res => res.data)) as string;
+    const response = await axios.get<ArrayBuffer>(SITE, { responseType: 'arraybuffer' });
+    const request = new TextDecoder('windows-1251').decode(response.data);
     const headings = request.match(/<h3\b[^>]*>[\s\S]*?<\/h3\s*>/gi) ?? [];
 
     for (const heading of headings) {
