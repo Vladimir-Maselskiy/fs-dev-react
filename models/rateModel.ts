@@ -7,6 +7,7 @@ const rateSchema = new Schema(
       type: String,
       required: [true, 'Rate is required'],
     },
+    rateDate: { type: String, unique: true, sparse: true },
   },
   { versionKey: false, timestamps: true }
 );
