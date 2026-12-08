@@ -9,17 +9,6 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 export default async function cron(req: NextApiRequest, res: NextApiResponse) {
   const date = new Date();
   const currentDayOfWeek = date.getDay();
-  const currentHour = date.getHours();
-  const currentMinute = date.getMinutes();
-
-  if (
-    currentDayOfWeek === 0 ||
-    currentDayOfWeek === 6 ||
-    (currentHour > 15 && currentMinute > 1)
-  ) {
-    return res.status(200).send({ mes: 'rate does not updated' });
-  }
-
   try {
     const euroRate = await getCurrentRate();
     if (euroRate && !isNaN(Number(euroRate))) {
