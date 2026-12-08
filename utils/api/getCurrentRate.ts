@@ -5,12 +5,16 @@ const SITE = 'https://viknocenter.ua/';
 export const getCurrentRate = async (): Promise<string> => {
   try {
     const request = (await axios.get(SITE).then(res => res.data)) as string;
-    const resFullString = request;
+    const headings = request.match(/<h3\b[^>]*>[\s\S]*?<\/h3\s*>/gi) ?? [];
 
-    const start = resFullString.indexOf('<h3');
-    const end = resFullString.indexOf('</h3');
+    for (const heading of headings) {
+      const text = heading.replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;|&#xA0;/gi, ' ');
+      const rate = text.match(/(?:€|&euro;|&#8364;|&#x20ac;)\s*(\d+(?:[.,]\d+)?)/i);
 
-    return resFullString.slice(start, end).split(' ')[3];
+      if (rate) return rate[1].replace(',', '.');
+    }
+
+    return '';
   } catch (error: any) {
     return error.message;
   }
